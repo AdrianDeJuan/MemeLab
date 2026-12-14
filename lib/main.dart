@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 
+import 'data/repositories/memes_local_repository.dart';
+import 'data/services/memes_local_service.dart';
+import 'ui/core/app_router.dart';
+import 'ui/core/view_models/sesion_viewmodel.dart';
+
 void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  const repository = MemesLocalRepository(MemesLocalService());
+  final sesion = SesionViewModel();
+  final router = crearRouter(repository: repository, sesion: sesion);
+  runApp(
+    MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: 'MemeLab',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      //home:
-    );
-  }
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
+      ),
+      routerConfig: router,
+    ),
+  );
 }
